@@ -1,0 +1,258 @@
+<title>Measuring wheel prototype</title>
+<meta name="claude:search" content="Build sheet for a two-wheel measuring-wheel prototype with one removable electronics puck that mounts in the wheel hub or on the frame. Includes a dimensioned side view, two cross-sections of the swap, a priced bill of materials, printed parts, wiring map and a one-afternoon test plan. Engineering datasheet style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering build sheet someone prints and builds from
+   IDEA a manufacturer's datasheet: title strip, dimensioned drawing, exact tables
+   PICTURE dimensioned side view of the bogie, then two hub cross-sections showing the A/B swap
+   COLOUR white, black, cobalt #1240e0 strip, pale cobalt zones, signal red only for magnets
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: strip with title and key figures, full-width drawing, sections two-up; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e8ecf6);--mute:light-dark(#566078,#9aa4bd);--co:light-dark(#1240e0,#6d8bff);--pale:light-dark(#eef2ff,#131a33);--line:light-dark(#c9d2ea,#28324f);--red:#e4002b;--metal:light-dark(#9aa3b5,#5d6680);--tire:light-dark(#2a2f3a,#3b4256)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+h3{font-size:18px;margin:0 0 6px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3.5vw,44px))}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.strip p{margin:12px 0 0;max-width:60ch;color:#dfe6ff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.25)}
+.kpis div{background:#1240e0;padding:10px 12px}
+.kpis b{display:block;font:700 clamp(22px,2.4vw,28px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpis span{font-size:13px;color:#dfe6ff}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#side{height:clamp(260px,34vw,420px)}
+.sec{height:300px;background:var(--pale);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.legend{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 20px;font-size:14px}
+.legend li{display:flex;gap:8px;align-items:baseline}
+.bd{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--co);color:var(--bg);font:600 12px/1 Inter,sans-serif}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:8px 8px;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--pale);font-weight:600;font-family:"Space Grotesk",sans-serif}
+tr.tot td{border-bottom:2px solid var(--ink);font-weight:600}
+.tag{font-size:12px;padding:1px 7px;border-radius:9px;white-space:nowrap;border:1px solid var(--line)}
+.tag.v{background:var(--co);color:var(--bg);border-color:var(--co)}
+a{color:var(--co)}
+ol.steps{margin:0;padding-left:1.3em}
+ol.steps li{margin:0 0 10px}
+.card{border:1px solid var(--line);padding:16px 18px;background:var(--bg)}
+code{font-size:14px;background:var(--pale);padding:1px 5px}
+@media(max-width:820px){.strip .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}.stack tr.grp td::before,.stack tr.tot td:empty{display:none}.stack td.n{text-align:right}}
+</style>
+
+<header class="band strip"><div class="wrap">
+  <div>
+    <h1>Measuring wheel prototype</h1>
+    <p>One electronics puck, two mounting positions. Build the two-wheel frame, calibrate once, then walk the same taped course with the puck in the hub and on the frame. That settles hub vs frame with real data.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Side view, 1:1 proportions</h2>
+  <div class="fig" id="side" role="img" aria-label="Side view of the two-wheel frame: instrumented rear wheel with puck, trailing front wheel, 2020 spine, pitch hinge and handle"></div>
+  <ul class="legend">
+    <li><span class="bd">1</span>Instrumented wheel, Ø200 mm, puck on its outer face (hub mode)</li>
+    <li><span class="bd">2</span>Trailing wheel, plain, two-sided fork</li>
+    <li><span class="bd">3</span>2020 aluminium spine, 500 mm</li>
+    <li><span class="bd">4</span>Pitch hinge: free in pitch, rigid in roll and yaw</li>
+    <li><span class="bd">5</span>Handle pole, 1.2–1.5 m</li>
+    <li><span class="bd">6</span>Frame-mode outrigger arm: bolted to the spine, reaches over the tire to the wheel axis</li>
+  </ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The swap: same puck, magnet moves</h2>
+  <div class="two">
+    <div>
+      <h3>Hub mode: puck turns, magnet still</h3>
+      <div class="fig sec" id="hubsec" role="img" aria-label="Cross-section, hub mode"></div>
+      <ul class="legend">
+        <li><span class="bd">1</span>Axle bracket (40×40×4 aluminium angle)</li>
+        <li><span class="bd">2</span>M8 stub axle, clamped: does not turn</li>
+        <li><span class="bd">3</span>608 bearings in the wheel core</li>
+        <li><span class="bd">4</span>Adapter disc P1, bolted to the core: turns</li>
+        <li><span class="bd">5</span>Magnet cap P3a on the axle end: still</li>
+        <li><span class="bd">6</span>Puck on P1, encoder IC on axis, 1 mm gap</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Frame mode: magnet turns, puck still</h3>
+      <div class="fig sec" id="frmsec" role="img" aria-label="Cross-section, frame mode"></div>
+      <ul class="legend">
+        <li><span class="bd">1</span>Axle-end magnet cap removed</li>
+        <li><span class="bd">2</span>Dome cap P3b on P1: clears the axle end, magnet on its face, turns</li>
+        <li><span class="bd">3</span>Puck on the outrigger arm: still, 1 mm gap</li>
+        <li><span class="bd">4</span>Outrigger arm to the spine (stays mounted in both modes)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">The axle end sits on the wheel axis, so a turning magnet can't go there in frame mode. The dome cap covers it and carries the magnet. The encoder sees the same relative angle in both modes, with opposite sign, so set the mode flag in firmware.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="bomh">Bill of materials</h2>
+  <div class="scroll"><table class="stack" id="bom"><thead><tr><th>Part</th><th>Qty</th><th>USD</th><th>Price</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">USD, before shipping and tax; for CAD from DigiKey.ca or Mouser.ca, multiply by about 1.4. "Verified" prices were checked on the vendor page this week; the rest are typical prices to confirm when ordering. Not counted: a 3D printer, a soldering iron, and a 30 m tape if you don't own one (about $25).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Printed and cut parts</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>What it does</th><th>Key dimensions</th></tr></thead><tbody>
+      <tr><td data-l="Part"><b>P1</b> adapter disc</td><td data-l="Does">Bolts to the wheel core; carries the puck (hub) or dome cap (frame)</td><td data-l="Size">Ø120 × 6 mm; 4× M4 on 90 mm circle; 3 mm key pin</td></tr>
+      <tr><td data-l="Part"><b>P2</b> puck housing</td><td data-l="Does">Feather + Adalogger, IMU, encoder, LiPo, switch, button</td><td data-l="Size">Ø110 × 30 mm; same 4× M4 / 90 mm pattern and key slot</td></tr>
+      <tr><td data-l="Part"><b>P3a</b> axle magnet cap</td><td data-l="Does">Holds the magnet on the axle end, on axis</td><td data-l="Size">Snug slip-fit on the 8 mm axle end, held by one M3 side set screw; ≥5 mm PETG between steel and magnet; 6.1 mm pocket, &lt;0.2 mm runout</td></tr>
+      <tr><td data-l="Part"><b>P3b</b> dome cap</td><td data-l="Does">Covers the axle end, carries the turning magnet</td><td data-l="Size">Ø40, 3 screws to P1, ≥3 mm clearance to the axle end</td></tr>
+      <tr><td data-l="Part"><b>P4</b> outrigger arm</td><td data-l="Does">Holds the puck on axis in frame mode</td><td data-l="Size">Aluminium flat 30×4 mm, bent over the tire; T-nuts to spine</td></tr>
+      <tr><td data-l="Part"><b>P5</b> handle yoke</td><td data-l="Does">Pitch hinge between spine and pole</td><td data-l="Size">M8 pin; stops at ±60°; no roll or yaw play</td></tr>
+    </tbody></table></div>
+    <p class="note">Print PETG at 100% infill for P1, P2 and P4's puck plate: the IMU must not flex against the wheel or the frame. The key pin puts the puck back at the same angle after every swap, so the encoder-to-IMU phase calibration survives.</p>
+  </div>
+  <div>
+    <h2>Wiring</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Signal</th><th>Feather pin</th><th>Notes</th></tr></thead><tbody>
+      <tr><td data-l="Signal">SD card</td><td data-l="Pin">SCK / MO / MI + wing CS</td><td data-l="Notes">SPI2 bus, SD only: card write stalls of 50–250 ms never touch the sensors</td></tr>
+      <tr><td data-l="Signal">IMU SCK / SDI / SDO / CS</td><td data-l="Pin">A0 / A1 / A2 / A5</td><td data-l="Notes">SPI3 bus, IMU only. Pulling CS low selects SPI; no jumper needed</td></tr>
+      <tr><td data-l="Signal">IMU INT1 (data ready)</td><td data-l="Pin">A4</td><td data-l="Notes">833 Hz; every sample is triggered here</td></tr>
+      
+      <tr><td data-l="Signal">Encoder CLK / CSN / DO</td><td data-l="Pin">D5 / D6 / D9</td><td data-l="Notes">Bit-banged SSI, 24-bit frame, about 15 µs; both hardware SPI hosts are taken</td></tr>
+      <tr><td data-l="Signal">Encoder VDD / GND</td><td data-l="Pin">3V / GND</td><td data-l="Notes">Leave MODE high or floating for SSI (pulled low gives UVW output); confirm in the datasheet</td></tr>
+      <tr><td data-l="Signal">Start/stop button</td><td data-l="Pin">D12</td><td data-l="Notes">Long press starts/stops; short press marks a corner at rest. On the move, mark from your phone over BLE</td></tr>
+      <tr><td data-l="Signal">Power switch</td><td data-l="Pin">EN to GND</td><td data-l="Notes">Switch off without unplugging the LiPo</td></tr>
+    </tbody></table></div>
+    <p class="note">Pin choices are suggestions; confirm against the Feather ESP32-S3 pinout. The IMU's data-ready interrupt only wakes a high-priority task; no SPI inside the interrupt. That task reads the IMU, then the encoder, so every gyro sample is paired with the wheel angle from the same instant. Turn on the IMU's FIFO with timestamps as a safety net. Samples go to a RAM ring buffer, and the other core writes to the SD card in 16–32 KB chunks. BLE carries only commands, corner marks from your phone and a once-a-second status line, never raw data. The MT6701's I2C address, 0x06, is in the reserved range, so bus scanners skip it.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Swap procedure, about 5 minutes</h2>
+    <ol class="steps">
+      <li><b>Hub → frame:</b> unscrew the puck from P1 (4× M4).</li>
+      <li>Loosen the M3 set screw and slide the magnet cap P3a off the axle end.</li>
+      <li>Fit the dome cap P3b on P1 (3 screws) and check the magnet spins true on axis.</li>
+      <li>Screw the puck to the outrigger arm P4 and set the gap with a 1 mm feeler.</li>
+      <li>Switch the firmware to frame mode (this flips the encoder sign). Spin the wheel by hand and confirm the logged angle increases.</li>
+      <li><b>Frame → hub:</b> the same steps in reverse. The key pin puts the puck back at the same angle.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Test afternoon</h2>
+    <ol class="steps">
+      <li><b>Calibrate (each mode):</b> free spin with the wheel lifted, 10 s each way (axle leak and encoder harmonic table against the spin-axis gyro); one 360° pivot on a marked floor point (gyro scale); a two-face flip, turning 180° in place (pitch zero).</li>
+      <li><b>Wheel radius:</b> roll a taped 10 m line 3 times on each surface: pavement, then grass.</li>
+      <li><b>Course:</b> stake a 20 × 15 m rectangle and check both diagonals read 25.00 m. Add a 50 m straight and one curved bed outline.</li>
+      <li><b>Runs:</b> hub, frame, hub, frame, with 3 laps each, same walker, same pace. Alternating cancels battery and temperature trends.</li>
+      <li><b>Score:</b> perimeter vs tape, loop misclosure, corner positions vs stakes, area. Then refit the simulation's sway, leak and encoder-error values from the logs, with R0 set to 0.10 m for the Ø200 mm wheel.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const B=[
+ ['g','Electronics puck'],
+ ['Adafruit Feather ESP32-S3, 8 MB flash, no PSRAM, PCB antenna (#5323)',1,17.50,'v','Not #5885: that variant has a w.FL connector and needs a separate antenna','https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/5323/16376065'],
+ ['Adafruit ISM330DHCX 6-DoF IMU breakout (#4502)',1,20,'e','SPI-capable; screw it down, no tape','https://azcus.digikey.com/en/products/detail/adafruit-industries-llc/4502/11569134'],
+ ['MT6701 14-bit magnetic encoder breakout with SSI pads (CSN, CLK, DO)',3,8,'e','Check the photo shows the SSI pads; many 5-pad boards don’t. AS5048A boards are hard to find now','https://esphome.io/components/sensor/mt6701/'],
+ ['Diametric NdFeB magnet, 6 × 2.5 mm',4,6,'e','Spares for both caps; 0.5–2 mm air gap',''],
+ ['Adafruit Adalogger FeatherWing, microSD + RTC (#2922)',1,8.95,'v','Raw logging at 833 Hz','https://www.adafruit.com/products/2922'],
+ ['CR1220 coin cell for the RTC',1,0.95,'v','Keeps timestamps across power cycles','https://www.adafruit.com/products/2922'],
+ ['Feather stacking headers',1,2,'e','Stacks the Adalogger on the Feather',''],
+ ['microSD card, 16–32 GB',1,8,'e','',''],
+ ['LiPo 3.7 V 1200 mAh, JST-PH (#258)',1,9.95,'v','34 × 62 × 5 mm; place it opposite the Feather to balance the puck','https://www.mouser.com/ProductDetail/485-258'],
+ ['Slide switch, button, headers, 30 AWG silicone wire, M2.5 standoffs',1,8,'e','',''],
+ ['g','Frame and wheels'],
+ ['PU scooter wheels, 200 mm, with 608 bearings, spoked core (pair)',1,25,'e','Hard tread; spokes give P1 its bolt holes',''],
+ ['2020 aluminium extrusion 500 mm, T-nuts, M5 screws',1,15,'e','',''],
+ ['Aluminium angle 40×40×4 mm, 300 mm',1,8,'e','Cut into the two axle brackets',''],
+ ['8 mm ground shoulder bolts (or 8 mm h6 shaft), 316 stainless, nuts, spacers',2,14,'e','Non-magnetic next to the encoder magnet; a plain M8 bolt (7.85–7.95 mm) rocks in a 608 bore',''],
+ ['Handle pole, about 25 mm, 1.2–1.5 m',1,10,'e','',''],
+ ['PETG filament, about 250 g',1,6,'e','',''],
+ ['M3/M4 screws and heat-set inserts',1,8,'e','',''],
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tot=0,sub=0,rows=[],gname='';
+const flush=()=>{if(gname)rows.push(`<tr class="tot"><td data-l="">${esc(gname)} subtotal</td><td></td><td class="n" data-l="USD">$${sub.toFixed(2)}</td><td></td><td></td></tr>`)};
+B.forEach(r=>{
+ if(r[0]==='g'){flush();gname=r[1];sub=0;rows.push(`<tr class="grp"><td colspan="5">${esc(r[1])}</td></tr>`);return}
+ const [p,q,usd,st,n,l]=r;sub+=usd;tot+=usd;
+ const name=l?`<a href="${esc(l)}">${esc(p)}</a>`:esc(p);
+ rows.push(`<tr><td data-l="Part">${name}</td><td class="n" data-l="Qty">${q}</td><td class="n" data-l="USD">$${usd.toFixed(2)}</td><td data-l="Price"><span class="tag ${st==='v'?'v':''}">${st==='v'?'verified':'estimate'}</span></td><td data-l="Notes">${esc(n)}</td></tr>`);
+});
+flush();
+rows.push(`<tr class="tot"><td data-l="">Total</td><td></td><td class="n" data-l="USD">$${tot.toFixed(2)}</td><td></td><td></td></tr>`);
+document.querySelector('#bom tbody').innerHTML=rows.join('');
+document.getElementById('kpis').innerHTML=[[`~$${Math.round(tot)}`,'parts, USD'],['5 min','puck swap'],['Ø200 mm','wheel'],['350 mm','wheelbase'],['833 Hz','raw log rate'],['4','one-time calibrations']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const badge=(x,y,n)=>`<g><circle cx="${x}" cy="${y}" r="11" fill="var(--co)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)" style="stroke:none">${n}</text></g>`;
+const lbl=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="13" fill="var(--ink)">${t}</text>`;
+function fit(id,vw,vh,body){
+ const el=document.getElementById(id);
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const k=Math.min(W/vw,H/vh),ox=(W-vw*k)/2,oy=(H-vh*k)/2;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="font-family:Inter,sans-serif">${body(k,ox,oy,W)}</svg>`};
+ const ro=new ResizeObserver(draw);ro.observe(el);draw();
+}
+fit('side',1000,390,(k,ox,oy,W)=>{
+ const X=x=>ox+x*k,Y=y=>oy+y*k,S=v=>v*k;
+ const wheel=(cx)=>`<circle cx="${X(cx)}" cy="${Y(250)}" r="${S(92)}" fill="none" stroke="var(--tire)" stroke-width="${S(16)}"/><circle cx="${X(cx)}" cy="${Y(250)}" r="${S(38)}" fill="var(--metal)"/>${[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return `<line x1="${X(cx+38*Math.cos(r))}" y1="${Y(250+38*Math.sin(r))}" x2="${X(cx+82*Math.cos(r))}" y2="${Y(250+82*Math.sin(r))}" stroke="var(--metal)" stroke-width="${S(8)}"/>`}).join('')}<circle cx="${X(cx)}" cy="${Y(250)}" r="${S(6)}" fill="var(--ink)"/>`;
+ return `<line x1="0" x2="${W}" y1="${Y(350)}" y2="${Y(350)}" stroke="var(--line)" stroke-width="2"/>
+ ${wheel(300)}${wheel(650)}
+ <rect x="${X(290)}" y="${Y(168)}" width="${S(20)}" height="${S(84)}" fill="var(--metal)"/>
+ <rect x="${X(640)}" y="${Y(168)}" width="${S(20)}" height="${S(84)}" fill="var(--metal)"/>
+ <rect x="${X(230)}" y="${Y(148)}" width="${S(500)}" height="${S(20)}" fill="var(--ink)"/>
+ <line x1="${X(470)}" y1="${Y(140)}" x2="${X(150)}" y2="${Y(8)}" stroke="var(--ink)" stroke-width="${Math.max(3,S(22))}" stroke-linecap="round"/>
+ <circle cx="${X(470)}" cy="${Y(142)}" r="${S(16)}" fill="var(--bg)" stroke="var(--ink)" stroke-width="${Math.max(2,S(6))}"/>
+ <path d="M${X(380)} ${Y(148)} V${Y(132)} H${X(300)} V${Y(195)}" fill="none" stroke="var(--co)" stroke-width="${Math.max(2,S(8))}" stroke-dasharray="6 5"/>
+ <circle cx="${X(300)}" cy="${Y(250)}" r="${S(55)}" fill="var(--co)" fill-opacity=".9" stroke="var(--bg)" stroke-width="2"/>
+ <circle cx="${X(300)}" cy="${Y(250)}" r="${S(7)}" fill="var(--red)"/>
+ <line x1="${X(300)}" x2="${X(650)}" y1="${Y(372)}" y2="${Y(372)}" stroke="var(--mute)" stroke-width="1"/>
+ <line x1="${X(300)}" x2="${X(300)}" y1="${Y(362)}" y2="${Y(382)}" stroke="var(--mute)"/><line x1="${X(650)}" x2="${X(650)}" y1="${Y(362)}" y2="${Y(382)}" stroke="var(--mute)"/>
+ <text x="${X(475)}" y="${Y(372)-5}" text-anchor="middle" font-size="13" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">350 mm</text>
+ ${lbl(X(800),Y(255),'Ø200 mm','start')}
+ <line x1="${X(742)}" x2="${X(795)}" y1="${Y(250)}" y2="${Y(250)}" stroke="var(--mute)"/>
+ ${badge(X(300)-S(55)-14,Y(250)-S(55),1)}${badge(X(650)+S(92),Y(250)+S(78),2)}${badge(X(730)+14,Y(158),3)}${badge(X(470)+S(16)+14,Y(118),4)}${badge(X(230),Y(60),5)}${badge(X(380)+14,Y(132)-6,6)}`;
+});
+function section(id,mode){fit(id,460,300,(k,ox,oy)=>{
+ const X=x=>ox+x*k,Y=y=>oy+y*k,S=v=>v*k;
+ const R=(x,y,w,h,f,extra='')=>`<rect x="${X(x)}" y="${Y(y)}" width="${S(w)}" height="${S(h)}" fill="${f}" ${extra}/>`;
+ let g=R(18,40,22,220,'var(--metal)')+R(40,144,mode==='hub'?172:162,12,'var(--ink)')
+  +R(112,40,46,28,'var(--tire)')+R(112,232,46,28,'var(--tire)')+R(102,68,66,164,'var(--metal)')
+  +R(104,136,16,28,'var(--bg)','stroke="var(--ink)"')+R(150,136,16,28,'var(--bg)','stroke="var(--ink)"')
+  +R(168,88,9,124,'var(--co)')
+  +`<line x1="${X(0)}" x2="${X(460)}" y1="${Y(150)}" y2="${Y(150)}" stroke="var(--mute)" stroke-dasharray="8 4 2 4"/>`;
+ if(mode==='hub'){
+  g+=R(196,139,18,22,'var(--metal)')+R(207,143,7,14,'var(--red)')
+   +R(177,98,40,6,'var(--co)')+R(177,196,40,6,'var(--co)')
+   +R(217,92,52,116,'var(--co)','fill-opacity=".85"')+R(217,141,6,18,'var(--ink)')+R(240,128,14,44,'var(--bg)','stroke="var(--ink)"')
+   +`<path d="M${X(300)} ${Y(118)} a${S(26)} ${S(26)} 0 1 1 0 ${S(64)}" fill="none" stroke="var(--co)" stroke-width="2" marker-end=""/>`
+   +lbl(X(338),Y(154),'turns','start');
+  g+=badge(X(29),Y(28),1)+badge(X(80),Y(130),2)+badge(X(112),Y(124),3)+badge(X(172),Y(76),4)+badge(X(205),Y(126),5)+badge(X(243),Y(80),6);
+ }else{
+  g+=`<path d="M${X(177)} ${Y(118)} H${X(214)} V${Y(182)} H${X(177)}" fill="none" stroke="var(--co)" stroke-width="${Math.max(2,S(6))}"/>`
+   +R(210,143,7,14,'var(--red)')
+   +R(221,92,52,116,'var(--co)','fill-opacity=".85"')+R(221,141,6,18,'var(--ink)')+R(244,128,14,44,'var(--bg)','stroke="var(--ink)"')
+   +R(273,10,10,198,'var(--metal)')
+   +`<circle cx="${X(203)}" cy="${Y(150)}" r="${S(6)}" fill="none" stroke="var(--mute)" stroke-dasharray="2 2"/>`
+   +lbl(X(300),Y(154),'still','start');
+  g+=badge(X(195),Y(214),1)+badge(X(196),Y(104),2)+badge(X(247),Y(80),3)+badge(X(296),Y(40),4);
+ }
+ return g;});}
+section('hubsec','hub');section('frmsec','frame');
+}
+</script>
